@@ -1,45 +1,19 @@
-import React, {useEffect, useState} from 'react'
-import {api} from "../api/api.ts";
 import {Link} from "react-router-dom";
+import {useAuth} from "../auth/AuthContext";
 
-export default function Cabinet(props) {
-    const [user, setUser] = useState(null);
+export default function Cabinet() {
+  const {user, isAuthenticated, logout} = useAuth();
 
-    let logout = () => {
-        localStorage.removeItem("accessToken");
-        localStorage.removeItem("refreshToken");
-        window.location.reload();
-        setUser(null);
-    }
+  if (!isAuthenticated) {
+    return <Link to="/login" className="hover:underline">Login</Link>;
+  }
 
-    useEffect(() => {
-        if (props.accessToken) {
-            api.get("/auth/me", {
-                method: "GET",
-                headers: {
-                    Accept: "application/json",
-                    "Content-Type": "application/json",
-                    "authorization": "Bearer " + props.accessToken,
-                }
-            })
-                .then(user => setUser(user.data))
-                .then(user => console.log(user));
-        }
-    }, [props.accessToken]);
-
-    return (
-        <div>
-            {
-                !!user
-                    ? (<div className="flex gap-4"> {user.name}
-                            <div onClick={logout}>Logout</div>
-                        </div>
-                    )
-                    : <Link to={"/"} onClick={logout} > Login </Link>
-            }
-        </div>)
-}
-
-Cabinet.propTypes = {
-    accessToken: String,
+  return (
+    <div className="flex gap-4 items-center">
+      <span className="font-medium">{user?.name ?? "User"}</span>
+      <button onClick={logout} className="text-sm bg-red-50 hover:text-red-600 transition">
+        Logout
+      </button>
+    </div>
+  );
 }

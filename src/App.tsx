@@ -3,27 +3,30 @@ import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import HomePage from "./pages/HomePage.tsx";
 import Header from "./components/Header.tsx";
+import {useAuth} from "./auth/AuthContext";
+import Rooms from "./components/Rooms.tsx";
+import RoomDetails from "./components/RoomDetails.tsx";
 
 export default function App() {
-    const token = localStorage.getItem("accessToken");
+  const {isAuthenticated} = useAuth();
 
-    return (
-        <div>
-            <Header/>
+  return (
+    <div>
+      <Header/>
 
-            <Routes>
-                <Route path="/" element={<HomePage/>}/>
-                <Route
-                    path="/login"
-                    element={token ? <Navigate to="/" replace/> : <LoginPage/>}
-                />
-                <Route
-                    path="/register"
-                    element={token ? <Navigate to="/" replace/> : <RegisterPage/>}
-                />
-                <Route path="*" element={<Navigate to="/" replace/>}/>
-            </Routes>
-        </div>
+      <Routes>
+        <Route path="/" element={<HomePage/>}/>
+        <Route path="/rooms" element={<Rooms/>}/>
+        <Route path="/rooms/:id" element={<RoomDetails />} />
 
-    );
+        <Route path="/login"
+               element={isAuthenticated ? <Navigate to="/" replace/> : <LoginPage/>}
+        />
+        <Route path="/register"
+               element={isAuthenticated ? <Navigate to="/" replace/> : <RegisterPage/>}
+        />
+        <Route path="*" element={<Navigate to="/" replace/>}/>
+      </Routes>
+    </div>
+  );
 }
