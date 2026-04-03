@@ -44,7 +44,7 @@ function Header() {
                 Rooms
             </Link>
 
-            <Cabinet/>
+            <Cabinet accessToken={accessToken}/>
 
         </header>
     )
