@@ -1,11 +1,11 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { api } from "../api/api";
-import type {Room} from "../interfaces/Room.ts";
+import { api } from "../api/api.ts";
+import type {RoomDetails as RoomDetailsType} from "../interfaces/Room.ts";
 
 export default function RoomDetails() {
   const { id } = useParams<{ id: string }>();
-  const [room, setRoom] = useState<Room | null>(null);
+  const [room, setRoom] = useState<RoomDetailsType | null>(null);
 
   useEffect(() => {
     api.get(`/rooms/${id}`)
@@ -19,6 +19,7 @@ export default function RoomDetails() {
     <div>
       <h1>Room №{id}</h1>
       <p>Name: {room.name}</p>
+      {/* треба додати більше інфи в інтерфейс, адже тут буде парситись інфа про учасників і тд */}
     </div>
   );
 }

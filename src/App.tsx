@@ -4,7 +4,7 @@ import RegisterPage from "./pages/RegisterPage";
 import HomePage from "./pages/HomePage.tsx";
 import Header from "./components/Header.tsx";
 import {useAuth} from "./auth/AuthContext";
-import Rooms from "./components/Rooms.tsx";
+import Rooms from "./pages/RoomsPage.tsx";
 import RoomDetails from "./components/RoomDetails.tsx";
 
 export default function App() {
